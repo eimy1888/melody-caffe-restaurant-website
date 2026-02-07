@@ -1,0 +1,2525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melody Caffe & Restaurant - Ordering System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #dc3545;
+            --secondary: #232323;
+            --dark: #181818;
+            --light: #232323;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Improved Parallax Sections with Better Contrast */
+        #home.parallax-section {
+            background-image: url('All Images/home.jpg');
+            background-color: rgba(24, 24, 24, 0.85);
+            background-blend-mode: overlay;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        #about.parallax-section {
+            background-image: url('All Images/2.jpg');
+            background-color: rgba(24, 24, 24, 0.85);
+            background-blend-mode: overlay;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        #menu.parallax-section {
+            background-image: url('All Images/menu.jpg');
+            background-color: rgba(24, 24, 24, 0.85);
+            background-blend-mode: overlay;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        #contact.parallax-section {
+            background-image: url('All Images/80.jpg');
+            background-color: rgba(24, 24, 24, 0.85);
+            background-blend-mode: overlay;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        /* Light Mode Overrides for Parallax */
+        .light-mode #home.parallax-section,
+        .light-mode #about.parallax-section,
+        .light-mode #menu.parallax-section,
+        .light-mode #contact.parallax-section {
+            background-color: rgba(255, 255, 255, 0.85) !important;
+        }
+        
+        /* Ensure text is readable in both modes */
+        .parallax-section h1,
+        .parallax-section h2,
+        .parallax-section h3,
+        .parallax-section p,
+        .parallax-section .lead {
+            color: #fff !important;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+        
+        .light-mode .parallax-section h1,
+        .light-mode .parallax-section h2,
+        .light-mode .parallax-section h3,
+        .light-mode .parallax-section p,
+        .light-mode .parallax-section .lead {
+            color: #232323 !important;
+            text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.7);
+        }
+        
+        body {
+            background-color: #232323 !important;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-top: 70px;
+            color: #f1f1f1;
+            transition: background-color 0.3s ease;
+        }
+        
+        .full-vh-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 70px 0;
+        }
+        
+        .parallax-section {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .language-box {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #232323;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            z-index: 1050;
+        }
+        
+        .language-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            background: #333;
+            color: #fff;
+        }
+        
+        .language-btn:hover {
+            background: #dc3545;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);
+        }
+        
+        .orders-box { 
+            max-width: 800px; 
+            margin: 50px auto; 
+            padding: 30px; 
+            background: #232323; 
+            border-radius: 15px; 
+            box-shadow: 0 6px 15px rgba(0,0,0,0.5); 
+        }
+        
+        .orders-box h1 { 
+            color: #dc3545; 
+            font-weight: bold; 
+        }
+        
+        .orders-box .btn { 
+            margin-top: 20px; 
+            padding: 10px 30px; 
+            border-radius: 30px; 
+        }
+        
+        .order-item { 
+            border-bottom: 1px solid #333; 
+            padding: 15px 0; 
+        }
+        
+        .order-item:last-child { 
+            border-bottom: none; 
+        }
+        
+        .status-pending { 
+            color: #ffc107; 
+        }
+        
+        .status-approved { 
+            color: #28a745; 
+        }
+        
+        .confirmation-box { 
+            max-width: 600px; 
+            margin: 50px auto; 
+            padding: 30px; 
+            background: #232323; 
+            border-radius: 15px; 
+            box-shadow: 0 6px 15px rgba(0,0,0,0.5); 
+            text-align: center; 
+            color: #f1f1f1; 
+        }
+        
+        .confirmation-box h1 { 
+            color: #dc3545; 
+            font-weight: bold; 
+        }
+        
+        .confirmation-box .btn { 
+            margin-top: 20px; 
+            padding: 10px 30px; 
+            border-radius: 30px; 
+        }
+        
+        .team-card { 
+            transition: transform 0.4s ease, box-shadow 0.4s ease; 
+            border: none; 
+            border-radius: 15px; 
+            overflow: hidden; 
+            background: #232323; 
+            color: #f1f1f1; 
+        }
+        
+        .team-card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 1rem 3rem rgba(0,0,0,0.5) !important; 
+        }
+        
+        .section-title { 
+            position: relative; 
+            padding-bottom: 15px; 
+            margin-bottom: 30px; 
+            color: #fff; 
+        }
+        
+        .section-title::after { 
+            content: ""; 
+            position: absolute; 
+            bottom: 0; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            width: 80px; 
+            height: 3px; 
+            background: var(--primary); 
+        }
+        
+        .navbar-nav .nav-link { 
+            transition: color 0.3s ease; 
+            font-weight: 500; 
+            position: relative; 
+            color: #f1f1f1 !important; 
+        }
+        
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active { 
+            color: var(--primary) !important; 
+        }
+        
+        .navbar-nav .nav-link::after { 
+            content: ''; 
+            position: absolute; 
+            bottom: 0; 
+            left: 0; 
+            width: 0; 
+            height: 2px; 
+            background: var(--primary); 
+            transition: width 0.3s; 
+        }
+        
+        .navbar-nav .nav-link:hover::after, .navbar-nav .nav-link.active::after { 
+            width: 100%; 
+        }
+        
+        #menu .nav-tabs .nav-link { 
+            transition: all 0.3s ease; 
+            border-bottom: 1px solid transparent; 
+            color: #f1f1f1; 
+            border-radius: 30px; 
+            margin: 0 5px; 
+            font-weight: 500; 
+            background: #232323; 
+        }
+        
+        #menu .nav-tabs .nav-link.active { 
+            color: #fff !important; 
+            background-color: var(--primary) !important; 
+            border-color: var(--primary) !important; 
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.35); 
+        }
+        
+        #menu .nav-tabs .nav-link:hover:not(.active) { 
+            border-color: transparent; 
+            background-color: #333; 
+            color: #fff; 
+        }
+        
+        #contactForm .form-label { 
+            color: #fff; 
+            font-weight: 500; 
+        }
+        
+        #contactForm .form-control { 
+            background-color: #232323; 
+            border: 1px solid #444; 
+            color: #fff; 
+            border-radius: 8px; 
+            padding: 12px 15px; 
+        }
+        
+        #contactForm .form-control::placeholder { 
+            color: #bbb; 
+        }
+        
+        #contactForm .form-control:focus { 
+            background-color: #232323; 
+            border-color: var(--primary); 
+            color: #fff; 
+            box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.5); 
+        }
+        
+        #formErrorMessages, #formSuccessMessage { 
+            min-height: 1.5em; 
+            font-weight: bold; 
+            padding: 10px; 
+            border-radius: 5px; 
+        }
+        
+        #contact .contact-info p a { 
+            color: #fff; 
+            text-decoration: none; 
+            transition: color 0.3s ease; 
+        }
+        
+        #contact .contact-info p a:hover { 
+            color: var(--primary); 
+            text-decoration: underline; 
+        }
+        
+        .menu-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 25px; 
+            margin-top: 20px; 
+        }
+        
+        .menu-card { 
+            background: #181818; 
+            color: #fff; 
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .menu-card:hover { 
+            transform: translateY(-8px); 
+            box-shadow: 0 12px 25px rgba(0,0,0,0.7); 
+        }
+        
+        .menu-card .card-body { 
+            padding: 25px; 
+        }
+        
+        .menu-card .card-title { 
+            font-weight: 600; 
+            margin-bottom: 12px; 
+            color: #fff; 
+            font-size: 1.25rem; 
+            min-height: 60px; 
+        }
+        
+        .menu-card .card-price { 
+            font-weight: bold; 
+            color: var(--primary); 
+            margin-bottom: 20px; 
+            font-size: 1.3rem; 
+        }
+        
+        .order-form { 
+            display: block; 
+            padding-top: 20px; 
+            border-top: 1px solid #333; 
+            margin-top: 15px; 
+            animation: fadeIn 0.4s; 
+        }
+        
+        .order-form .quantity-input { 
+            display: none; 
+        }
+        
+        .order-form.active .quantity-input { 
+            display: block; 
+        }
+        
+        @keyframes fadeIn { 
+            from { opacity: 0; } 
+            to { opacity: 1; } 
+        }
+        
+        .order-form .btn { 
+            margin-top: 15px; 
+            padding: 10px 15px; 
+            font-weight: 600; 
+            border-radius: 8px; 
+            transition: all 0.3s; 
+        }
+        
+        .order-form .btn:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3); 
+        }
+        
+        .login-modal { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0,0,0,0.85); 
+            display: none; 
+            align-items: center; 
+            justify-content: center; 
+            z-index: 1050; 
+            opacity: 0; 
+            transition: all 0.3s; 
+        }
+        
+        .login-modal.active { 
+            display: flex;
+            opacity: 1; 
+        }
+        
+        .login-box { 
+            background: #232323; 
+            border-radius: 15px; 
+            width: 90%; 
+            max-width: 450px; 
+            padding: 35px 30px; 
+            position: relative; 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.7); 
+            transform: translateY(20px); 
+            transition: transform 0.4s; 
+            color: #fff; 
+        }
+        
+        .login-modal.active .login-box { 
+            transform: translateY(0); 
+        }
+        
+        .close-btn { 
+            position: absolute; 
+            top: 20px; 
+            right: 20px; 
+            font-size: 1.8rem; 
+            cursor: pointer; 
+            color: #bbb; 
+            transition: color 0.3s; 
+            background: none; 
+            border: none; 
+            width: 40px; 
+            height: 40px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            border-radius: 50%; 
+        }
+        
+        .close-btn:hover { 
+            color: var(--primary); 
+            background: rgba(220, 53, 69, 0.1); 
+        }
+        
+        .form-switch { 
+            text-align: center; 
+            margin-top: 25px; 
+            font-size: 0.95rem; 
+        }
+        
+        .form-switch a { 
+            color: var(--primary); 
+            text-decoration: none; 
+            cursor: pointer; 
+            font-weight: 600; 
+            margin-left: 5px; 
+        }
+        
+        .alert { 
+            position: fixed; 
+            top: 20px; 
+            right: 20px; 
+            z-index: 1050; 
+            max-width: 400px; 
+            animation: fadeIn 0.5s, fadeOut 0.5s 2.5s; 
+            border-radius: 10px; 
+            padding: 15px 20px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5); 
+        }
+        
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(-20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        
+        @keyframes fadeOut { 
+            from { opacity: 1; } 
+            to { opacity: 0; } 
+        }
+        
+        .user-badge { 
+            display: flex; 
+            align-items: center; 
+            padding: 8px 18px; 
+            background: rgba(255,255,255,0.05); 
+            border-radius: 30px; 
+            color: #fff; 
+            margin-left: 15px; 
+            font-weight: 500; 
+            transition: all 0.3s; 
+        }
+        
+        .user-badge:hover { 
+            background: rgba(255,255,255,0.15); 
+        }
+        
+        .logout-btn { 
+            background: none; 
+            border: none; 
+            color: rgba(255,255,255,0.8); 
+            cursor: pointer; 
+            margin-left: 10px; 
+            width: 40px; 
+            height: 40px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            border-radius: 50%; 
+            transition: all 0.3s; 
+        }
+        
+        .logout-btn:hover { 
+            color: white; 
+            background: rgba(255,255,255,0.2); 
+        }
+        
+        .active-popup { 
+            overflow: hidden; 
+        }
+        
+        .btn-order { 
+            padding: 10px 25px; 
+            border-radius: 30px; 
+            font-weight: 600; 
+            transition: all 0.3s; 
+            border: 2px solid; 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+        }
+        
+        .btn-order i { 
+            margin-right: 8px; 
+        }
+        
+        .btn-order:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3); 
+        }
+        
+        .hero-section {
+            background: url('All Images/home.jpg') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            background: rgba(24,24,24,0.7);
+            z-index: 1;
+            transition: background 0.4s;
+        }
+        
+        .light-mode .hero-overlay {
+            background: rgba(255,255,255,0.6);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            color: #fff;
+            animation: fadeInHero 1.2s;
+            padding: 20px;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+            text-shadow: 0 4px 24px rgba(0,0,0,0.7);
+        }
+        
+        .hero-content .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 38px;
+            color: #f1f1f1;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        
+        .hero-button {
+            position: relative;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: 1px;
+            overflow: hidden;
+            cursor: pointer;
+            min-width: 200px;
+            justify-content: center;
+        }
+        
+        .hero-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+        
+        .hero-button:hover::before {
+            left: 100%;
+        }
+        
+        .hero-button .btn-text {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-button .btn-icon {
+            position: relative;
+            z-index: 2;
+            transition: transform 0.3s ease;
+        }
+        
+        .hero-button:hover .btn-icon {
+            transform: translateX(5px);
+        }
+        
+        /* Golden Button */
+        .golden-btn {
+            background: linear-gradient(135deg, #FFD700, #FFA500, #FF8C00);
+            color: #000;
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+            border: 2px solid #FFD700;
+        }
+        
+        .golden-btn:hover {
+            background: linear-gradient(135deg, #FFA500, #FF8C00, #FFD700);
+            color: #000;
+            box-shadow: 0 12px 35px rgba(255, 215, 0, 0.6);
+            transform: translateY(-5px) scale(1.05);
+        }
+        
+        /* Secondary Button */
+        .secondary-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .secondary-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+        }
+        
+        @keyframes fadeInHero {
+            from { opacity: 0; transform: translateY(40px);}
+            to { opacity: 1; transform: none;}
+        }
+        
+        /* Advanced Website Enhancements */
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #FFD700, #FFA500, #FF8C00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        /* Enhanced Menu Cards */
+        .menu-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.6s;
+        }
+        
+        .menu-card:hover::before {
+            left: 100%;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        /* Enhanced Navigation */
+        .navbar-nav .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
+            width: 100%;
+        }
+        
+        /* Enhanced Buttons */
+        .btn-order {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-order::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-order:hover::before {
+            left: 100%;
+        }
+        
+        .btn-order:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(220, 53, 69, 0.4);
+        }
+        
+        /* Ripple Effect */
+        .hero-button {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+        
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        .light-mode .hero-content, 
+        .light-mode .hero-content h1, 
+        .light-mode .hero-content .hero-subtitle {
+            color: #232323 !important;
+            text-shadow: 0 2px 8px rgba(255,255,255,0.8);
+        }
+        
+        @media (max-width: 600px) {
+            .hero-content {
+                padding: 30px 10px;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        footer { 
+            background: linear-gradient(135deg, #181818 0%, #232323 100%); 
+            border-top: 1px solid rgba(255,255,255,0.1); 
+        }
+        
+        .footer-title { 
+            position: relative; 
+            padding-bottom: 15px; 
+            margin-bottom: 20px; 
+            color: #fff; 
+        }
+        
+        .footer-title::after { 
+            content: ""; 
+            position: absolute; 
+            bottom: 0; 
+            left: 0; 
+            width: 50px; 
+            height: 2px; 
+            background: var(--primary); 
+        }
+        
+        .footer-links li { 
+            margin-bottom: 12px; 
+        }
+        
+        .footer-links a { 
+            color: rgba(255,255,255,0.7); 
+            text-decoration: none; 
+            transition: all 0.3s; 
+            position: relative; 
+            padding-left: 20px; 
+        }
+        
+        .footer-links a::before { 
+            content: "•"; 
+            position: absolute; 
+            left: 0; 
+            color: var(--primary); 
+        }
+        
+        .footer-links a:hover { 
+            color: white; 
+            padding-left: 25px; 
+        }
+        
+        .social-btn { 
+            width: 45px; 
+            height: 45px; 
+            border-radius: 50%; 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+            margin: 0 5px; 
+            transition: all 0.3s; 
+            background: rgba(255,255,255,0.1); 
+            color: white; 
+            font-size: 1.2rem; 
+        }
+        
+        .social-btn:hover { 
+            transform: translateY(-5px); 
+            background: var(--primary); 
+            color: white; 
+        }
+        
+        /* Enhanced Social Media Buttons */
+        .social-media-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            max-width: 200px;
+        }
+        
+        .social-media-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-media-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .social-media-btn:hover::before {
+            left: 100%;
+        }
+        
+        .social-media-btn.facebook { background: linear-gradient(135deg, #1877f2, #0d6efd); }
+        .social-media-btn.twitter { background: linear-gradient(135deg, #1da1f2, #0ea5e9); }
+        .social-media-btn.instagram { background: linear-gradient(135deg, #e4405f, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .social-media-btn.youtube { background: linear-gradient(135deg, #ff0000, #dc2626); }
+        .social-media-btn.tiktok { background: linear-gradient(135deg, #000000, #25f4ee, #fe2c55); }
+        .social-media-btn.linkedin { background: linear-gradient(135deg, #0077b5, #0ea5e9); }
+        
+        .social-media-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        
+        /* Compact Social Media Buttons for Footer */
+        .social-media-grid-compact {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+        
+        .social-media-btn-compact {
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-media-btn-compact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .social-media-btn-compact:hover::before {
+            left: 100%;
+        }
+        
+        .social-media-btn-compact.facebook { background: linear-gradient(135deg, #1877f2, #0d6efd); }
+        .social-media-btn-compact.twitter { background: linear-gradient(135deg, #1da1f2, #0ea5e9); }
+        .social-media-btn-compact.instagram { background: linear-gradient(135deg, #e4405f, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .social-media-btn-compact.youtube { background: linear-gradient(135deg, #ff0000, #dc2626); }
+        
+        .social-media-btn-compact:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+        
+        /* Developer Profile Social Links */
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .social-link:hover::before {
+            left: 100%;
+        }
+        
+        .social-link.linkedin { background: linear-gradient(135deg, #0077b5, #0ea5e9); }
+        .social-link.github { background: linear-gradient(135deg, #333, #666); }
+        .social-link.twitter { background: linear-gradient(135deg, #1da1f2, #0ea5e9); }
+        .social-link.instagram { background: linear-gradient(135deg, #e4405f, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .social-link.email { background: linear-gradient(135deg, #dc3545, #b02a37); }
+        
+        .social-link:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        
+        /* Footer Enhancements */
+        .footer-section {
+            padding: 5px 0;
+        }
+        
+        .footer-title {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Footer Description - Light/Dark Mode Support */
+        .footer-description {
+            color: #fff !important;
+        }
+        
+        .light-mode .footer-description {
+            color: #232323 !important;
+        }
+        
+        /* Contact Section - Light/Dark Mode Support */
+        .contact-title {
+            color: #fff !important;
+        }
+        
+        .light-mode .contact-title {
+            color: #232323 !important;
+        }
+        
+        .contact-description {
+            color: #f1f1f1 !important;
+        }
+        
+        .light-mode .contact-description {
+            color: #666 !important;
+        }
+        
+        .footer-contact .contact-item {
+            transition: all 0.3s ease;
+        }
+        
+        .footer-contact .contact-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .footer-contact .contact-item i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .footer-links a {
+            transition: all 0.3s ease;
+            display: block;
+            padding: 5px 0;
+        }
+        
+        .footer-links a:hover {
+            transform: translateX(8px);
+            color: var(--primary) !important;
+        }
+        
+        .footer-bottom-links a {
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .footer-bottom-links a:hover {
+            color: var(--primary) !important;
+        }
+        
+        .cart-offcanvas { 
+            width: 350px; 
+            background: #232323; 
+            color: #fff; 
+        }
+        
+        .cart-item { 
+            border-bottom: 1px solid #333; 
+            padding: 10px 0; 
+        }
+        
+        .cart-item:last-child { 
+            border-bottom: none; 
+        }
+        
+        .cart-item .remove-btn { 
+            color: #dc3545; 
+            cursor: pointer; 
+        }
+        
+        .cart-item .remove-btn:hover { 
+            color: #b02a37; 
+        }
+        
+        .cart-total { 
+            border-top: 2px solid #333; 
+            padding-top: 15px; 
+            margin-top: 15px; 
+        }
+        
+        .cart-total p { 
+            margin-bottom: 8px; 
+        }
+        
+        .cart-total .total { 
+            font-size: 1.2rem; 
+            font-weight: bold; 
+        }
+        
+        /* Light Mode Styles - Improved Contrast */
+        .light-mode { 
+            --primary: #dc3545; 
+            --secondary: #f8f9fa; 
+            --dark: #f8f9fa; 
+            --light: #fff; 
+            background-color: #f8f9fa !important; 
+            color: #232323 !important; 
+        }
+        
+        .light-mode body, 
+        .light-mode .navbar, 
+        .light-mode .offcanvas, 
+        .light-mode .menu-card, 
+        .light-mode .team-card, 
+        .light-mode .login-box, 
+        .light-mode .orders-box, 
+        .light-mode .confirmation-box { 
+            background: #fff !important; 
+            color: #232323 !important; 
+        }
+        
+        .light-mode .navbar { 
+            background: #fff !important; 
+            color: #232323 !important; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .light-mode .navbar .nav-link { 
+            color: #232323 !important; 
+        }
+        
+        .light-mode .navbar .nav-link.active, 
+        .light-mode .navbar .nav-link:hover { 
+            color: var(--primary) !important; 
+        }
+        
+        .light-mode #menu::before, 
+        .light-mode #contact::before, 
+        .light-mode #team::before, 
+        .light-mode #home::before, 
+        .light-mode #about::before { 
+            background: rgba(255,255,255,0.7) !important; 
+        }
+        
+        .light-mode .menu-card, 
+        .light-mode .team-card, 
+        .light-mode .login-box, 
+        .light-mode .orders-box, 
+        .light-mode .confirmation-box { 
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08) !important; 
+            border: 1px solid #e9ecef;
+        }
+        
+        .light-mode .btn-order, 
+        .light-mode .btn-danger, 
+        .light-mode .btn-outline-danger { 
+            color: #fff !important; 
+            background: var(--primary) !important; 
+            border-color: var(--primary) !important; 
+        }
+        
+        .light-mode .btn-outline-light { 
+            color: #232323 !important; 
+            border-color: #232323 !important; 
+            background: #fff !important; 
+        }
+        
+        .light-mode .btn-outline-light:hover { 
+            background: #232323 !important; 
+            color: #fff !important; 
+        }
+        
+        .light-mode .user-badge { 
+            background: rgba(0,0,0,0.05) !important; 
+            color: #232323 !important; 
+        }
+        
+        .light-mode .logout-btn { 
+            color: #232323 !important; 
+        }
+        
+        .light-mode .logout-btn:hover { 
+            background: rgba(0,0,0,0.08) !important; 
+            color: #dc3545 !important; 
+        }
+        
+        .light-mode .cart-offcanvas { 
+            background: #fff !important; 
+            color: #232323 !important; 
+        }
+        
+        .light-mode .cart-item { 
+            border-bottom: 1px solid #eee !important; 
+        }
+        
+        .light-mode .cart-total { 
+            border-top: 2px solid #eee !important; 
+        }
+        
+        .light-mode .section-title, 
+        .light-mode .footer-title { 
+            color: #232323 !important; 
+        }
+        
+        .light-mode footer { 
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%) !important; 
+            color: #232323 !important; 
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .light-mode .footer-links a { 
+            color: #232323 !important; 
+        }
+        
+        .light-mode .footer-links a:hover { 
+            color: var(--primary) !important; 
+        }
+        
+        .light-mode .social-btn { 
+            background: rgba(0,0,0,0.05) !important; 
+            color: #232323 !important; 
+        }
+        
+        .light-mode .social-btn:hover { 
+            background: var(--primary) !important; 
+            color: #fff !important; 
+        }
+        
+        .light-mode .alert { 
+            background: #fff !important; 
+            color: #232323 !important; 
+            border: 1px solid #eee !important; 
+        }
+        
+        body, h1, h2, h3, h4, h5, h6, .section-title, .footer-title, .card-title, .lead, .navbar, .user-badge, .cart-offcanvas, .orders-box, .confirmation-box, .menu-card, .team-card, .login-box { 
+            color: #fff !important; 
+        }
+        
+        .light-mode body, 
+        .light-mode h1, 
+        .light-mode h2, 
+        .light-mode h3, 
+        .light-mode h4, 
+        .light-mode h5, 
+        .light-mode h6, 
+        .light-mode .section-title, 
+        .light-mode .footer-title, 
+        .light-mode .card-title, 
+        .light-mode .lead, 
+        .light-mode .navbar, 
+        .light-mode .user-badge, 
+        .light-mode .cart-offcanvas, 
+        .light-mode .orders-box, 
+        .light-mode .confirmation-box, 
+        .light-mode .menu-card, 
+        .light-mode .team-card, 
+        .light-mode .login-box { 
+            color: #232323 !important; 
+        }
+        
+        .navbar {
+            padding-top: 0.3rem;
+            padding-bottom: 0.3rem;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar .navbar-brand {
+            font-size: 1.1rem;
+            padding-left: 0;
+            margin-right: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        
+        .navbar-nav .nav-link {
+            font-size: 0.97rem;
+            padding: 0.4rem 0.7rem !important;
+            margin: 0 0.1rem;
+            line-height: 1.2;
+        }
+        
+        .navbar .btn, .navbar .user-badge {
+            font-size: 0.97rem;
+            padding: 0.35rem 0.9rem;
+            margin-left: 0.3rem;
+        }
+        
+        @media (max-width: 991px) {
+            .navbar .navbar-brand {
+                margin-right: 0.7rem;
+            }
+            .navbar-nav .nav-link {
+                padding: 0.4rem 0.7rem !important;
+                margin: 0 0.05rem;
+            }
+        }
+        
+        .navbar .nav-link, .navbar .btn, .navbar .navbar-brand, .user-badge {
+            text-transform: capitalize;
+        }
+        
+        .cart-modal { 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            z-index: 1050;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .cart-modal.active {
+            display: flex;
+        }
+        
+        .cart-modal-content {
+            background: #181818;
+            color: #fff;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        .light-mode .cart-modal-content {
+            background: #fff;
+            color: #232323;
+            border: 1px solid #e9ecef;
+        }
+        
+        .cart-modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .light-mode .cart-modal-header {
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-modal-body {
+            padding: 20px;
+        }
+        
+        .cart-modal-footer {
+            padding: 20px;
+            border-top: 1px solid #333;
+        }
+        
+        .light-mode .cart-modal-footer {
+            border-top: 1px solid #eee;
+        }
+        
+        /* Improved Form Styles */
+        .form-control {
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            transform: translateY(-2px);
+        }
+        
+        /* Better contrast for light mode menu */
+        .light-mode .menu-card {
+            background: #fff;
+            color: #232323;
+            border: 1px solid #e9ecef;
+        }
+        
+        .light-mode .menu-card .card-title {
+            color: #232323;
+        }
+        
+        .light-mode .menu-card:hover {
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+        
+        /* Improved tab styles for both modes */
+        .nav-tabs {
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+        
+        .light-mode .nav-tabs {
+            border-bottom: 2px solid rgba(0,0,0,0.1);
+        }
+        
+        /* Enhanced About Section */
+        .about-content {
+            background: rgba(35, 35, 35, 0.8);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .light-mode .about-content {
+            background: rgba(255, 255, 255, 0.9);
+            color: #232323;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+    <div id="alertContainer"></div>
+    
+    <!-- Cart Offcanvas -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="cartOffcanvasLabel"><i class="fas fa-shopping-cart me-2"></i><span data-tkey="your_cart"></span></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body" id="cartBody"></div>
+    </div>
+    
+    <!-- Login Modal -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-box">
+            <button class="close-btn" id="closeLogin">×</button>
+            <div id="loginForm">
+                <h3 class="text-center mb-4" data-tkey="login_to_order"></h3>
+                <form id="loginFormElement">
+                    <div class="mb-4">
+                        <label for="username" class="form-label" data-tkey="username"></label>
+                        <input type="text" class="form-control" id="username" name="username" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="password" class="form-label" data-tkey="password"></label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-danger w-100 py-3" data-tkey="login"></button>
+                    <div class="form-switch">
+                        <span data-tkey="no_account"></span> <a id="showRegister" href="#" data-tkey="register"></a>
+                    </div>
+                </form>
+            </div>
+            <div id="registerForm" style="display:none;">
+                <h3 class="text-center mb-4" data-tkey="create_account"></h3>
+                <form id="registerFormElement">
+                    <div class="mb-3">
+                        <label for="regUsername" class="form-label" data-tkey="username"></label>
+                        <input type="text" class="form-control" id="regUsername" name="username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="regPassword" class="form-label" data-tkey="password"></label>
+                        <input type="password" class="form-control" id="regPassword" name="password" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="confirmPassword" class="form-label" data-tkey="confirm_password"></label>
+                        <input type="password" class="form-control" id="confirmPassword" name="confirm_password" required>
+                    </div>
+                    <button type="submit" class="btn btn-danger w-100 py-3" data-tkey="register"></button>
+                    <div class="form-switch">
+                        <span data-tkey="have_account"></span> <a id="showLogin" href="#" data-tkey="login"></a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
+        <div class="container-fluid px-3">
+            <a class="navbar-brand fw-bold me-auto" href="#home" data-tkey="title">
+                <i class="fas fa-music me-2"></i><span data-tkey="title"></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home" data-tkey="home"></a></li>
+                    <li class="nav-item"><a class="nav-link" href="#menu" data-tkey="menu"></a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about" data-tkey="about"></a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact" data-tkey="contact"></a></li>
+                </ul>
+                <button class="btn btn-outline-light ms-2" id="openLogin">
+                    <i class="fas fa-sign-in-alt me-1"></i> <span data-tkey="login"></span>
+                </button>
+                <button id="themeToggle" class="btn btn-outline-light ms-2" title="Toggle Light/Night Mode">
+                    <i id="themeIcon" class="fas fa-moon"></i>
+                </button>
+                <button id="langToggle" class="btn btn-outline-light ms-2" title="Language">
+                    <i class="fas fa-language me-1"></i> <span id="langLabel">English</span>
+                </button>
+                <button id="cartBtn" class="btn btn-outline-light ms-2" title="Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cartCount" class="badge bg-danger ms-1">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <section id="home" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 data-tkey="welcome"></h1>
+            <p class="hero-subtitle" data-tkey="where_delicious"></p>
+            <div class="hero-buttons">
+                <a href="#menu" class="hero-button golden-btn" id="goToMenu" data-tkey="go_to_menu">
+                    <span class="btn-text">Our Menu</span>
+                    <span class="btn-icon"><i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <section id="menu" class="parallax-section py-5">
+        <div class="container">
+            <h2 class="section-title text-center text-white mb-5" data-tkey="our_menu"></h2>
+            <p class="lead mb-5 text-center text-white" data-tkey="select_category"></p>
+            <ul class="nav nav-tabs justify-content-center border-bottom-0 mb-4" id="menuTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active fs-5 py-2 px-4 mx-1" id="meals-tab" data-bs-toggle="tab" data-bs-target="#mealsContent" type="button" role="tab">
+                        <i class="fas fa-utensils me-2"></i><span data-tkey="meal_items"></span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fs-5 py-2 px-4 mx-1" id="drinks-tab" data-bs-toggle="tab" data-bs-target="#drinksContent" type="button" role="tab">
+                        <i class="fas fa-cocktail me-2"></i><span data-tkey="drinking_items"></span>
+                    </button>
+                </li>
+            </ul>
+            <div class="tab-content" id="menuTabContent">
+                <div class="tab-pane fade show active" id="mealsContent" role="tabpanel">
+                    <div class="menu-grid" id="mealsGrid"></div>
+                </div>
+                <div class="tab-pane fade" id="drinksContent" role="tabpanel">
+                    <div class="menu-grid" id="drinksGrid"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="about" class="parallax-section full-vh-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 about-content">
+                    <h2 class="display-4 fw-bold mb-4 text-center" data-tkey="about"></h2>
+                    <p class="lead mt-3 text-center" data-tkey="about_text"></p>
+                    <div class="mt-5 text-center">
+                        <h4 class="mb-4">Our Commitment</h4>
+                        <p>At Melody Caffe & Restaurant, we combine authentic Ethiopian flavors with modern culinary techniques to create unforgettable dining experiences. Our chefs use only the freshest ingredients to prepare traditional and contemporary dishes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contact" class="parallax-section py-5">
+        <div class="container">
+            <h2 class="display-5 fw-bold mb-5 text-center section-title" data-tkey="contact_us"></h2>
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0 text-start">
+                    <h4 class="contact-title mb-3" data-tkey="get_in_touch"></h4>
+                    <p class="contact-description" data-tkey="contact_prompt"></p>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone me-2 text-primary"></i> +251 961 957 957</p>
+                        <p><i class="fas fa-envelope me-2 text-primary"></i> <a href="mailto:info@melodycafe.com">info@melodycafe.com</a></p>
+                        <p><i class="fas fa-map-marker-alt me-2 text-primary"></i> Debre Markos, Ethiopia</p>
+                    </div>
+                    <div class="mt-4">
+                        <h5 class="mb-3">Business Hours</h5>
+                        <p>Monday - Friday: 8:00 AM - 11:00 PM</p>
+                        <p>Saturday: 9:00 AM - 12:00 AM</p>
+                        <p>Sunday: 10:00 AM - 10:00 PM</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <form id="contactForm">
+                        <div class="mb-3">
+                            <label for="name" class="form-label" data-tkey="name"></label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label" data-tkey="email"></label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label" data-tkey="message"></label>
+                            <textarea class="form-control" id="message" name="message" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-danger w-100" data-tkey="send_message"></button>
+                    </form>
+                    <div id="formErrorMessages" class="text-danger mt-2"></div>
+                    <div id="formSuccessMessage" class="text-success mt-2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-white py-2">
+        <div class="container">
+            <div class="row g-2 align-items-center">
+                <div class="col-lg-4 col-md-4 mb-2">
+                    <div class="footer-section">
+                        <h6 class="footer-title mb-2" data-tkey="title">
+                            <i class="fas fa-music me-1"></i><span data-tkey="title"></span>
+                        </h6>
+                        <p class="footer-description mb-2 small" data-tkey="footer_about">Experience the perfect blend of delicious cuisine, great music, and warm hospitality at Melody Caffe & Restaurant.</p>
+                        <p class="small mt-3"><i class="fas fa-user me-2"></i>Developer: Eirmyas Mulatu (DMU1700197)</p>
+                        <p class="small"><i class="fas fa-university me-2"></i>Debre Markos University</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 mb-2">
+                    <div class="footer-section text-center">
+                        <h6 class="footer-title mb-2" data-tkey="opening_hours">
+                            <i class="fas fa-clock me-1"></i><span data-tkey="opening_hours"></span>
+                        </h6>
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <small>Mon-Fri<br><span class="text-primary">8AM-11PM</span></small>
+                            </div>
+                            <div class="col-4">
+                                <small>Saturday<br><span class="text-primary">9AM-12AM</span></small>
+                            </div>
+                            <div class="col-4">
+                                <small>Sunday<br><span class="text-primary">10AM-10PM</span></small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 mb-2">
+                    <div class="footer-section text-center">
+                        <h6 class="footer-title mb-2" data-tkey="follow_us">
+                            <i class="fas fa-share-alt me-1"></i><span data-tkey="follow_us"></span>
+                        </h6>
+                        <div class="social-media-grid-compact">
+                            <a href="https://github.com/eimy1888" target="_blank" class="social-media-btn-compact github" title="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://facebook.com/melodycafe" target="_blank" class="social-media-btn-compact facebook" title="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="https://instagram.com/melodycafe" target="_blank" class="social-media-btn-compact instagram" title="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://youtube.com/melodycafe" target="_blank" class="social-media-btn-compact youtube" title="YouTube">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                        <div class="mt-3">
+                            <a href="https://linkedin.com" target="_blank" class="social-media-btn-compact linkedin" title="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://twitter.com/melodycafe" target="_blank" class="social-media-btn-compact twitter" title="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light my-2">
+            <div class="row align-items-center">
+                <div class="col-12 text-center">
+                    <p class="text-muted mb-0 small" data-tkey="copyright">© 2024 Melody Caffe & Restaurant. All rights reserved. | Developed by Eirmyas Mulatu (DMU1700197) - Debre Markos University</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-modal-content">
+            <div class="cart-modal-header">
+                <span data-tkey="your_cart">Your Cart</span>
+                <button id="closeCart" class="btn btn-sm btn-outline-danger">&times;</button>
+            </div>
+            <div class="cart-modal-body" id="cartModalBody"></div>
+            <div class="cart-modal-footer" id="cartModalFooter"></div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    // --- TRANSLATION OBJECT ---
+    const translations = {
+      en: {
+        title: "Melody Caffe & Restaurant",
+        home: "Home",
+        menu: "Menu",
+        about: "About",
+        contact: "Contact",
+        developers: "Developers",
+        welcome: "Welcome to MELODY CAFFE & RESTAURANT",
+        where_delicious: "Where delicious food meets relaxing vibes and great music",
+        go_to_menu: "Our Menu",
+        our_menu: "Our Menu",
+        select_category: "Select a category to view our delicious offerings",
+        about_us: "About Us",
+        about_text: "Melody Caffe & Restaurant is a place where delicious food and great music come together. Our mission is to provide excellent service and unique dining experiences for our customers.",
+        contact_us: "Contact Us",
+        contact_details: "Contact details will be added here.",
+        our_developers: "Our Developers",
+        developer_details: "Developer details will be added here.",
+        copyright: "© 2024 Melody Caffe & Restaurant. All rights reserved. | Developed by Eirmyas Mulatu (DMU1700197) - Debre Markos University",
+        login: "Login",
+        language: "አማርኛ",
+        add_to_cart: "Add to Cart",
+        your_cart: "Your Cart",
+        quick_links: "Quick Links",
+        follow_us: "Follow Us",
+        opening_hours: "Opening Hours",
+        footer_about: "Experience the perfect blend of delicious cuisine, great music, and warm hospitality at Melody Caffe & Restaurant.",
+        logout: "Logout",
+        quantity: "Quantity",
+        login_to_order: "Please login to order",
+        create_account: "Create Account",
+        confirm_password: "Confirm Password",
+        have_account: "Have an account?",
+        no_account: "Don't have an account?",
+        register: "Register",
+        username: "Username",
+        password: "Password",
+        name: "Name",
+        email: "Email",
+        message: "Message",
+        send_message: "Send Message",
+        get_in_touch: "Get in Touch",
+        contact_prompt: "We'd love to hear from you. Send us a message and we'll respond as soon as possible.",
+        meal_items: "Meal Items",
+        drinking_items: "Drink Items"
+      },
+      am: {
+        title: "መሎዲ ካፌ እና ሬስቶራንት",
+        home: "መነሻ",
+        menu: "ምናሌ",
+        about: "ስለ እኛ",
+        contact: "አግኙን",
+        developers: "አካላት",
+        welcome: "እንኳን ወደ መሎዲ ካፌ እና ሬስቶራንት በደህና መጡ",
+        where_delicious: "የምግብ ጣፋጭነት ከሙዚቃ እና ከዝናብ ጋር የሚገናኝበት ቦታ",
+        go_to_menu: "ምናሌችን",
+        our_menu: "ምናሌችን",
+        select_category: "የተዋጊዎቻችንን ይመርጡ",
+        about_us: "ስለ እኛ",
+        about_text: "መሎዲ ካፌ እና ሬስቶራንት የተዋጊ መግብ እና መልካም ድምፅ ያዋቀሩ ቦታ ነው። የእኛ ዓላማ የተሻለ አገልግሎት እና ልዩ ምግብ ልምዶች ለመስጠት ነው።",
+        contact_us: "ያግኙን",
+        contact_details: "የእኛ የእውቂያ ዝርዝሮች እዚህ ይጨመራሉ።",
+        our_developers: "አካላት",
+        developer_details: "የአካላት ዝርዝሮች እዚህ ይጨመራሉ።",
+        copyright: "© 2024 መሎዲ ካፌ እና ሬስቶራንት። ሁሉም መብቶች ተጠበቁ ናቸው። | በኤድማያስ ሙላቱ (DMU1700197) - ደብረ ማርቆስ ዩኒቨርሲቲ ተዘጋጅቷል።",
+        login: "ግባ",
+        language: "English",
+        add_to_cart: "ወደ ጋሪ ያክሉ",
+        your_cart: "ጋሪዎ",
+        quick_links: "ፈጣን አውድ",
+        follow_us: "ይከተሉን",
+        opening_hours: "የስራ ሰዓት",
+        footer_about: "የተዋጊ ምግብ፣ መልካም ሙዚቃ እና ሞቅ ያለ እንደዛውነት በመሎዲ ካፌ እና ሬስቶራንት ያለውን ፍጹም ድብልቅ ያስተውሉ።",
+        logout: "ውጣ",
+        quantity: "ብዛት",
+        login_to_order: "እባክዎ ለመዘዝ ይግቡ",
+        create_account: "መለያ ይፍጠሩ",
+        confirm_password: "የይለፍ ቃል ያረጋግጡ",
+        have_account: "መለያ አለዎት?",
+        no_account: "መለያ የለዎትም?",
+        register: "ይመዝገቡ",
+        username: "የተጠቃሚ ስም",
+        password: "የይለፍ ቃል",
+        name: "ስም",
+        email: "ኢሜይል",
+        message: "መልእክት",
+        send_message: "መልእክት ላክ",
+        get_in_touch: "ያግኙን",
+        contact_prompt: "ከእርስዎ መስማት እንወዳለን። መልእክት ላኩልን እና በተቻለ ፍጥነት እንመልሳለን።",
+        meal_items: "የምግብ ንጥሎች",
+        drinking_items: "የመጠጥ ንጥሎች"
+      }
+    };
+    
+    // Initialize current language
+    let currentLang = localStorage.getItem('lang') || 'en';
+    
+    // Update all texts on page
+    function updateTexts() {
+      document.querySelectorAll('[data-tkey]').forEach(el => {
+        const key = el.getAttribute('data-tkey');
+        if (translations[currentLang] && translations[currentLang][key]) {
+          el.textContent = translations[currentLang][key];
+        }
+      });
+      document.getElementById('langLabel').textContent = translations[currentLang].language;
+      
+      // Re-render dynamic content
+      renderMenu();
+      renderCart();
+      updateCartCount();
+      renderNavbarUser();
+    }
+    
+    // Language toggle event
+    document.getElementById('langToggle').addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'am' : 'en';
+      localStorage.setItem('lang', currentLang);
+      updateTexts();
+    });
+    </script>
+    
+    <script>
+    // --- MENU DATA (with translations) ---
+    const menuData = {
+      meals: [
+        { en: 'Shiro Wet Special', am: 'ሽሮ ወጥ ልዩ', price: 80 },
+        { en: 'Doro Wat (Chicken Stew)', am: 'ዶሮ ወጥ', price: 350 },
+        { en: 'Tibs', am: 'ጥብስ', price: 380 },
+        { en: 'Kitfo', am: 'ክትፎ', price: 400 },
+        { en: 'Vegetable Curry with Rice', am: 'የአትክልት በሩዝ ከሰላጣ', price: 130 },
+        { en: 'Melody Special', am: 'መሎዲ ልዩ', price: 450 },
+        { en: 'Tegabino', am: 'ተጋቢኖ', price: 90 },
+        { en: 'Gomen Besiga', am: 'ጎመን በስጋ', price: 150 },
+        { en: 'Beyaynetu', am: 'በያይነቱ', price: 130 },
+        { en: 'Firfir Be Siga', am: 'ፍርፍር በስጋ', price: 120 },
+      ],
+      drinks: [
+        { en: 'Fresh Orange Juice', am: 'ትኩስ ብርቱካን ጭማቂ', price: 50 },
+        { en: 'Coffee', am: 'ቡና', price: 30 },
+        { en: 'Cappuccino', am: 'ካፓቹኖ', price: 45 },
+        { en: 'Mango Smoothie', am: 'ማንጎ ስሙዝ', price: 70 },
+        { en: 'Coca-Cola / Fanta / Sprite', am: 'ኮካ-ኮላ / ፋንታ / ስፕራይት', price: 25 },
+        { en: 'Sparkling Water (Ambo)', am: 'አምቦ ውሃ', price: 25 },
+        { en: 'Still Water (Highland)', am: 'ሀይላንድ ውሃ', price: 20 },
+        { en: 'Tej', am: 'ጠጅ', price: 200 },
+        { en: 'Tella', am: 'ጠላ', price: 30 },
+        { en: 'Areke (Ethiopian Moonshine)', am: 'አረቄ', price: 40 },
+      ]
+    };
+
+    // --- USER & CART STATE MANAGEMENT ---
+    function getUser() {
+      const user = localStorage.getItem('user');
+      return user ? JSON.parse(user) : null;
+    }
+    
+    function setUser(user) {
+      if (user) {
+        localStorage.setItem('user', JSON.stringify(user));
+      } else {
+        localStorage.removeItem('user');
+      }
+    }
+    
+    function getUsers() {
+      const users = localStorage.getItem('users');
+      return users ? JSON.parse(users) : [];
+    }
+    
+    function setUsers(users) {
+      localStorage.setItem('users', JSON.stringify(users));
+    }
+    
+    function getCart() {
+      const user = getUser();
+      if (!user) return [];
+      const cart = localStorage.getItem('cart_' + user.username);
+      return cart ? JSON.parse(cart) : [];
+    }
+    
+    function setCart(cart) {
+      const user = getUser();
+      if (!user) return;
+      localStorage.setItem('cart_' + user.username, JSON.stringify(cart));
+      updateCartCount();
+    }
+    
+    function clearCart() {
+      const user = getUser();
+      if (!user) return;
+      localStorage.removeItem('cart_' + user.username);
+    }
+
+    // --- NAVBAR USER/LOGOUT RENDER ---
+    function renderNavbarUser() {
+      const nav = document.querySelector('.navbar .collapse');
+      let userBadge = document.getElementById('userBadge');
+      let logoutBtn = document.getElementById('logoutBtn');
+      let loginBtn = document.getElementById('openLogin');
+      const user = getUser();
+      
+      // Remove existing elements
+      if (userBadge) userBadge.remove();
+      if (logoutBtn) logoutBtn.remove();
+      
+      if (user) {
+        // Create user badge
+        userBadge = document.createElement('div');
+        userBadge.className = 'user-badge ms-lg-3';
+        userBadge.id = 'userBadge';
+        userBadge.innerHTML = `<i class='fas fa-user me-2'></i><span id='userName'>${user.username}</span>`;
+        nav.appendChild(userBadge);
+        
+        // Create logout button
+        logoutBtn = document.createElement('button');
+        logoutBtn.className = 'btn btn-outline-light ms-2';
+        logoutBtn.id = 'logoutBtn';
+        logoutBtn.innerHTML = `<i class='fas fa-sign-out-alt me-1'></i> <span data-tkey='logout'></span>`;
+        nav.appendChild(logoutBtn);
+        
+        // Update logout button text
+        const logoutSpan = logoutBtn.querySelector('span');
+        if (logoutSpan && translations[currentLang]) {
+          logoutSpan.textContent = translations[currentLang].logout;
+        }
+        
+        // Add logout event
+        logoutBtn.onclick = logout;
+        
+        // Hide login button
+        if (loginBtn) loginBtn.style.display = 'none';
+      } else {
+        // Show login button
+        if (loginBtn) loginBtn.style.display = '';
+      }
+    }
+
+    function logout() {
+      setUser(null);
+      clearCart();
+      renderNavbarUser();
+      renderCart();
+      showAlert('Logged out successfully!', 'success');
+    }
+
+    // --- RENDER MENU ---
+    function renderMenu() {
+      const mealsGrid = document.getElementById('mealsGrid');
+      const drinksGrid = document.getElementById('drinksGrid');
+      
+      if (!mealsGrid || !drinksGrid) return;
+      
+      mealsGrid.innerHTML = '';
+      drinksGrid.innerHTML = '';
+      
+      menuData.meals.forEach((item, idx) => {
+        mealsGrid.appendChild(createMenuCard(item, 'meals', idx));
+      });
+      
+      menuData.drinks.forEach((item, idx) => {
+        drinksGrid.appendChild(createMenuCard(item, 'drinks', idx));
+      });
+    }
+    
+    function createMenuCard(item, type, idx) {
+      const card = document.createElement('div');
+      card.className = 'menu-card hover-lift';
+      card.innerHTML = `
+        <div class="card-body">
+          <h5 class="card-title">${item[currentLang] || item.en}</h5>
+          <p class="card-price">${item.price} ETB</p>
+          <button class="btn btn-outline-danger w-100 btn-order order-btn" data-type="${type}" data-idx="${idx}">
+            <i class="fas fa-cart-plus me-2"></i><span>${translations[currentLang].add_to_cart}</span>
+          </button>
+          <form class="order-form" style="display:none;">
+            <div class="quantity-input">
+              <div class="mb-3">
+                <label class="form-label">${translations[currentLang].quantity}</label>
+                <input type="number" name="quantity" class="form-control" value="1" min="1" max="10" required>
+              </div>
+              <button type="submit" class="btn btn-danger w-100">
+                <i class="fas fa-cart-plus me-2"></i>${translations[currentLang].add_to_cart}
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+      
+      // Button logic
+      const btn = card.querySelector('.btn-order');
+      const form = card.querySelector('.order-form');
+      
+      btn.addEventListener('click', () => {
+        if (!getUser()) {
+          showLogin();
+          return;
+        }
+        form.style.display = form.style.display === 'block' ? 'none' : 'block';
+        form.querySelector('input[name="quantity"]').focus();
+      });
+      
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const qty = parseInt(form.querySelector('input[name="quantity"]').value);
+        addToCart(item, qty);
+        form.style.display = 'none';
+      });
+      
+      return card;
+    }
+
+    // --- CART LOGIC ---
+    function addToCart(item, qty) {
+      if (!getUser()) {
+        showLogin();
+        return;
+      }
+      
+      let cart = getCart();
+      const existingItemIndex = cart.findIndex(i => i.name === item.en);
+      
+      if (existingItemIndex > -1) {
+        cart[existingItemIndex].quantity += qty;
+      } else {
+        cart.push({ 
+          name: item.en, 
+          am: item.am, 
+          price: item.price, 
+          quantity: qty 
+        });
+      }
+      
+      setCart(cart);
+      renderCart();
+      showAlert(`${translations[currentLang].add_to_cart} ✓`, 'success');
+    }
+    
+    function renderCart() {
+      // Support both offcanvas (cartBody) and modal (cartModalBody)
+      const cartBody = document.getElementById('cartBody');
+      const cartModalBody = document.getElementById('cartModalBody');
+      const cartFooter = document.getElementById('cartFooter');
+      const cartModalFooter = document.getElementById('cartModalFooter');
+      
+      const cart = getCart();
+      
+      // Function to render cart content
+      const renderCartContent = (bodyElement, footerElement) => {
+        if (!bodyElement) return;
+        
+        if (!getUser()) {
+          bodyElement.innerHTML = `<p class="text-muted text-center">${translations[currentLang].login_to_order}</p>`;
+          if (footerElement) footerElement.innerHTML = '';
+          return;
+        }
+        
+        if (!cart.length) {
+          bodyElement.innerHTML = `<p class="text-muted text-center">${translations[currentLang].your_cart} is empty.</p>`;
+          if (footerElement) footerElement.innerHTML = '';
+          return;
+        }
+        
+        let html = '';
+        let subtotal = 0;
+        
+        cart.forEach((item, idx) => {
+          const itemTotal = item.price * item.quantity;
+          subtotal += itemTotal;
+          
+          // Get the correct name based on current language
+          const itemName = currentLang === 'am' ? (item.am || item.name) : item.name;
+          
+          html += `
+            <div class="cart-item d-flex justify-content-between align-items-center">
+              <div class="flex-grow-1">
+                <strong>${itemName}</strong>
+                <div class="d-flex justify-content-between mt-2">
+                  <small>${item.quantity} x ${item.price} ETB</small>
+                  <strong>${itemTotal} ETB</strong>
+                </div>
+              </div>
+              <button class="remove-btn bg-transparent border-0 text-danger ms-3" data-idx="${idx}" title="Remove">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          `;
+        });
+        
+        const tax = subtotal * 0.15; // 15% tax
+        const total = subtotal + tax;
+        
+        html += `<div class="cart-total mt-4">
+          <div class="d-flex justify-content-between mb-2">
+            <span>Subtotal:</span>
+            <span>${subtotal.toFixed(2)} ETB</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span>Tax (15%):</span>
+            <span>${tax.toFixed(2)} ETB</span>
+          </div>
+          <div class="d-flex justify-content-between mb-3">
+            <strong>Total:</strong>
+            <strong>${total.toFixed(2)} ETB</strong>
+          </div>
+        </div>`;
+        
+        bodyElement.innerHTML = html;
+        
+        if (footerElement) {
+          footerElement.innerHTML = `
+            <div class="d-grid gap-2">
+              <button class="btn btn-danger checkout-btn">
+                <i class="fas fa-credit-card me-2"></i>Checkout
+              </button>
+              <button class="btn btn-outline-secondary clear-cart-btn">
+                <i class="fas fa-trash me-2"></i>Clear Cart
+              </button>
+            </div>
+          `;
+        }
+        
+        // Add event listeners for remove buttons
+        bodyElement.querySelectorAll('.remove-btn').forEach(btn => {
+          btn.addEventListener('click', e => {
+            const idx = parseInt(btn.getAttribute('data-idx'));
+            let cart = getCart();
+            cart.splice(idx, 1);
+            setCart(cart);
+            renderCart();
+          });
+        });
+      };
+      
+      // Render for both offcanvas and modal
+      if (cartBody) renderCartContent(cartBody, cartFooter);
+      if (cartModalBody) renderCartContent(cartModalBody, cartModalFooter);
+      
+      // Add event listeners for checkout and clear cart buttons
+      document.querySelectorAll('.checkout-btn').forEach(btn => {
+        btn.onclick = () => {
+          showAlert('Thank you for your order! Your order has been placed successfully.', 'success');
+          setTimeout(() => {
+            clearCart();
+            renderCart();
+            const cartModal = document.getElementById('cartModal');
+            if (cartModal) cartModal.classList.remove('active');
+            const offcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('cartOffcanvas'));
+            if (offcanvas) offcanvas.hide();
+          }, 2000);
+        };
+      });
+      
+      document.querySelectorAll('.clear-cart-btn').forEach(btn => {
+        btn.onclick = () => {
+          clearCart();
+          renderCart();
+          showAlert('Cart cleared successfully!', 'info');
+        };
+      });
+    }
+
+    // --- LOGIN/SIGNUP LOGIC ---
+    function showLogin() {
+      const loginModal = document.getElementById('loginModal');
+      if (loginModal) {
+        loginModal.classList.add('active');
+        document.body.classList.add('active-popup');
+        document.getElementById('loginForm').style.display = 'block';
+        document.getElementById('registerForm').style.display = 'none';
+        
+        // Clear form fields
+        document.getElementById('username').value = '';
+        document.getElementById('password').value = '';
+      }
+    }
+    
+    function hideLogin() {
+      const loginModal = document.getElementById('loginModal');
+      if (loginModal) {
+        loginModal.classList.remove('active');
+        document.body.classList.remove('active-popup');
+      }
+    }
+    
+    // Login/Register event listeners
+    document.getElementById('openLogin').addEventListener('click', showLogin);
+    document.getElementById('closeLogin').addEventListener('click', hideLogin);
+    
+    document.getElementById('showRegister').addEventListener('click', function(e) {
+      e.preventDefault();
+      document.getElementById('loginForm').style.display = 'none';
+      document.getElementById('registerForm').style.display = 'block';
+      
+      // Clear register form fields
+      document.getElementById('regUsername').value = '';
+      document.getElementById('regPassword').value = '';
+      document.getElementById('confirmPassword').value = '';
+    });
+    
+    document.getElementById('showLogin').addEventListener('click', function(e) {
+      e.preventDefault();
+      document.getElementById('registerForm').style.display = 'none';
+      document.getElementById('loginForm').style.display = 'block';
+    });
+    
+    // Login form submission
+    document.getElementById('loginFormElement').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      
+      if (!username || !password) {
+        showAlert('Please enter both username and password', 'danger');
+        return;
+      }
+      
+      const users = getUsers();
+      const user = users.find(u => u.username === username && u.password === password);
+      
+      if (user) {
+        setUser(user);
+        hideLogin();
+        renderNavbarUser();
+        showAlert('Login successful! Welcome back, ' + username + '!', 'success');
+        renderCart();
+      } else {
+        showAlert('Invalid username or password', 'danger');
+      }
+    });
+    
+    // Register form submission
+    document.getElementById('registerFormElement').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const username = document.getElementById('regUsername').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const confirm = document.getElementById('confirmPassword').value;
+      
+      if (!username || !password) {
+        showAlert('Please fill all fields', 'danger');
+        return;
+      }
+      
+      if (password !== confirm) {
+        showAlert('Passwords do not match', 'danger');
+        return;
+      }
+      
+      if (password.length < 4) {
+        showAlert('Password must be at least 4 characters long', 'danger');
+        return;
+      }
+      
+      let users = getUsers();
+      
+      if (users.find(u => u.username === username)) {
+        showAlert('Username already exists. Please choose a different one.', 'danger');
+        return;
+      }
+      
+      const user = { username, password };
+      users.push(user);
+      setUsers(users);
+      
+      // Switch to login form
+      document.getElementById('registerForm').style.display = 'none';
+      document.getElementById('loginForm').style.display = 'block';
+      
+      showAlert('Registration successful! Please log in with your new account.', 'success');
+      
+      // Auto-fill login form
+      document.getElementById('username').value = username;
+      document.getElementById('password').value = '';
+      document.getElementById('password').focus();
+    });
+
+    // --- ALERTS ---
+    function showAlert(msg, type = 'success') {
+      const alertContainer = document.getElementById('alertContainer');
+      if (!alertContainer) return;
+      
+      const alert = document.createElement('div');
+      alert.className = `alert alert-${type} alert-dismissible fade show`;
+      alert.innerHTML = `
+        <div class="d-flex align-items-center">
+          <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'danger' ? 'fa-exclamation-circle' : 'fa-info-circle'} me-2"></i>
+          <span>${msg}</span>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      `;
+      
+      alertContainer.appendChild(alert);
+      
+      // Auto-remove after 3 seconds
+      setTimeout(() => {
+        if (alert.parentNode === alertContainer) {
+          alert.remove();
+        }
+      }, 3000);
+    }
+
+    // --- THEME TOGGLE ---
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const body = document.body;
+    
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('light-mode');
+      themeIcon.classList.toggle('fa-moon');
+      themeIcon.classList.toggle('fa-sun');
+      localStorage.setItem('theme', body.classList.contains('light-mode') ? 'light' : 'dark');
+    });
+    
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light') {
+      body.classList.add('light-mode');
+      themeIcon.classList.remove('fa-moon');
+      themeIcon.classList.add('fa-sun');
+    }
+
+    // --- CART MODAL EVENTS ---
+    document.getElementById('cartBtn').addEventListener('click', function() {
+      document.getElementById('cartModal').classList.add('active');
+      renderCart();
+    });
+    
+    document.getElementById('closeCart').addEventListener('click', function() {
+      document.getElementById('cartModal').classList.remove('active');
+    });
+
+    // --- CART COUNT ---
+    function updateCartCount() {
+      const cartCount = document.getElementById('cartCount');
+      if (cartCount) {
+        const cart = getCart();
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        cartCount.textContent = totalItems;
+        
+        // Show/hide badge
+        if (totalItems > 0) {
+          cartCount.style.display = 'inline-block';
+        } else {
+          cartCount.style.display = 'none';
+        }
+      }
+    }
+
+    // --- CONTACT FORM ---
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const errorDiv = document.getElementById('formErrorMessages');
+      const successDiv = document.getElementById('formSuccessMessage');
+      
+      // Clear previous messages
+      errorDiv.textContent = '';
+      successDiv.textContent = '';
+      
+      // Validation
+      if (!name || !email || !message) {
+        errorDiv.textContent = 'Please fill in all fields.';
+        return;
+      }
+      
+      if (!validateEmail(email)) {
+        errorDiv.textContent = 'Please enter a valid email address.';
+        return;
+      }
+      
+      // Simulate form submission
+      successDiv.textContent = 'Thank you for your message! We will get back to you soon.';
+      
+      // Clear form
+      document.getElementById('contactForm').reset();
+      
+      // Hide success message after 5 seconds
+      setTimeout(() => {
+        successDiv.textContent = '';
+      }, 5000);
+    });
+    
+    function validateEmail(email) {
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(email);
+    }
+
+    // --- ENHANCED INTERACTIONS ---
+    document.addEventListener('DOMContentLoaded', function() {
+      // Add floating animation to hero content
+      const heroContent = document.querySelector('.hero-content');
+      if (heroContent) {
+        heroContent.classList.add('floating-animation');
+      }
+      
+      // Add pulse animation to golden button
+      const goldenBtn = document.querySelector('.golden-btn');
+      if (goldenBtn) {
+        goldenBtn.classList.add('pulse-animation');
+      }
+      
+      // Ripple effect for buttons
+      const heroButtons = document.querySelectorAll('.hero-button');
+      heroButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+          const ripple = document.createElement('span');
+          const rect = this.getBoundingClientRect();
+          const size = Math.max(rect.width, rect.height);
+          const x = e.clientX - rect.left - size / 2;
+          const y = e.clientY - rect.top - size / 2;
+          
+          ripple.style.width = ripple.style.height = size + 'px';
+          ripple.style.left = x + 'px';
+          ripple.style.top = y + 'px';
+          ripple.classList.add('ripple');
+          
+          this.appendChild(ripple);
+          
+          setTimeout(() => {
+            ripple.remove();
+          }, 600);
+        });
+      });
+      
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 70,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+      
+      // Close cart modal when clicking outside
+      document.getElementById('cartModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+          this.classList.remove('active');
+        }
+      });
+      
+      // Close login modal when clicking outside
+      document.getElementById('loginModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+          hideLogin();
+        }
+      });
+    });
+
+    // Initialize everything when DOM is ready
+    document.addEventListener('DOMContentLoaded', function() {
+      updateTexts();
+      updateCartCount();
+      renderNavbarUser();
+      renderMenu();
+      renderCart();
+    });
+    </script>
+</body>
+</html>
